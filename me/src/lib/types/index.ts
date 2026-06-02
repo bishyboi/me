@@ -16,7 +16,7 @@ export interface Project {
 	status: string;
 	date: string;
 	longDesc: string;
-	outcomes: string[];
+	outcomes?: string[];
 	links: { label: string; url: string }[];
 	images?: { src: string; caption?: string }[];
 }

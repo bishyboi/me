@@ -60,7 +60,7 @@
 			label: p.name,
 			sublabel: p.stack.split(' · ').slice(0, 3).join(' · '),
 			tag: 'project',
-			searchText: `${p.name} ${p.desc} ${p.stack} ${p.category} ${p.status} ${p.outcomes.join(' ')}`,
+			searchText: `${p.name} ${p.desc} ${p.stack} ${p.category} ${p.status}`,
 			action: () => {
 				onOpen('projects');
 				onOpenProject(p.id);

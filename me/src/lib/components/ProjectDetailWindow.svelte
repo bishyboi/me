@@ -33,18 +33,7 @@
 		</div>
 	{/if}
 
-	{#if project.outcomes.length > 0}
-		<div class="section">
-			<div class="section-label">outcomes</div>
-			<ul>
-				{#each project.outcomes as outcome}
-					<li>{outcome}</li>
-				{/each}
-			</ul>
-		</div>
-	{/if}
-
-	{#if project.links.length > 0}
+{#if project.links.length > 0}
 		<div class="links">
 			{#each project.links as link}
 				<a href={link.url} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>
@@ -130,7 +119,7 @@
 	}
 
 	.long-desc {
-		font-size: 12px;
+		font-size: 13.5px;
 		color: var(--ink-muted);
 		line-height: 1.75;
 		margin: 0;
