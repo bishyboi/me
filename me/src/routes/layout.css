@@ -1,5 +1,21 @@
 @import 'tailwindcss';
 
+/* Newsreader (SIL OFL), bundled by Vite so paths work under any base URL */
+@font-face {
+	font-family: 'Newsreader';
+	font-style: normal;
+	font-weight: 200 800;
+	font-display: swap;
+	src: url('../lib/assets/fonts/newsreader-latin-opsz-normal.woff2') format('woff2-variations');
+}
+@font-face {
+	font-family: 'Newsreader';
+	font-style: italic;
+	font-weight: 200 800;
+	font-display: swap;
+	src: url('../lib/assets/fonts/newsreader-latin-opsz-italic.woff2') format('woff2-variations');
+}
+
 *,
 *::before,
 *::after {
@@ -8,48 +24,151 @@
 	padding: 0;
 }
 
+/* Five colors: paper, ink, deep green, moss, brass */
 :root {
-	--bg: #ede8de;
-	--paper: #f7f3ec;
-	--ink: #1e1b18;
-	--ink-muted: #5a5048;
-	--ink-dim: #9e9088;
-	--rule: #d8d1c8;
-	--border: #c8c1b6;
-	--serif: 'DM Serif Display', Georgia, serif;
-	--mono: 'DM Mono', 'Courier New', monospace;
+	--paper: #f4f1ea;
+	--paper-2: #ebe6da;
+	--card: #faf8f3;
+	--ink: #1c2420;
+	--ink-2: #434c46;
+	--ink-3: #686e68;
+	--line: #d9d2c3;
+	--green: #23413a;
+	--green-deep: #172c26;
+	--moss: #2f5c4f;
+	--brass: #b8913a;
+	--brass-ink: #7a5b15;
+
+	--serif: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+	--measure: 640px;
+	--margin-col: 240px;
+	--wrap: 1120px;
+}
+
+html {
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+	font-optical-sizing: auto;
+	scroll-behavior: smooth;
+	scroll-padding-top: 80px;
 }
 
 body {
 	font-family: var(--serif);
-	background-color: var(--bg);
-	background-image: radial-gradient(circle, #b8b0a4 1px, transparent 1px);
-	background-size: 22px 22px;
+	font-size: 19px;
+	line-height: 1.6;
 	color: var(--ink);
-	min-height: 100vh;
-	overflow: hidden;
-	user-select: none;
+	background: var(--paper);
+	font-variant-numeric: oldstyle-nums proportional-nums;
 }
 
-::-webkit-scrollbar {
-	width: 3px;
+::selection {
+	background: color-mix(in srgb, var(--brass) 35%, transparent);
 }
-::-webkit-scrollbar-track {
+
+a {
+	color: inherit;
+}
+
+:focus-visible {
+	outline: 2px solid var(--brass);
+	outline-offset: 3px;
+	border-radius: 2px;
+}
+
+.wrap {
+	max-width: var(--wrap);
+	margin: 0 auto;
+	padding: 0 32px;
+}
+
+/* Text link: brass underline that firms up on hover */
+.link {
+	color: var(--ink);
+	text-decoration: underline;
+	text-decoration-color: color-mix(in srgb, var(--brass) 70%, transparent);
+	text-decoration-thickness: 1.5px;
+	text-underline-offset: 4px;
+	transition: text-decoration-color 0.15s, color 0.15s;
+}
+.link:hover {
+	color: var(--brass-ink);
+	text-decoration-color: currentColor;
+}
+
+.btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font: 500 17px/1 var(--serif);
+	padding: 11px 18px 12px;
+	border-radius: 999px;
+	border: 1px solid var(--ink);
 	background: transparent;
+	color: var(--ink);
+	text-decoration: none;
+	cursor: pointer;
+	transition: background 0.15s, color 0.15s;
 }
-::-webkit-scrollbar-thumb {
-	background: var(--border);
+.btn:hover {
+	background: var(--ink);
+	color: var(--paper);
+}
+.btn.primary {
+	background: var(--green);
+	border-color: var(--green);
+	color: var(--paper);
+}
+.btn.primary:hover {
+	background: var(--green-deep);
 }
 
-hr.rule {
-	border: none;
-	border-top: 1px solid var(--border);
-	margin: 1.2rem 0;
+/* Section heading: italic label + rule, used across pages */
+.label {
+	display: flex;
+	align-items: baseline;
+	gap: 14px;
+	font-size: 17px;
+	font-style: italic;
+	font-weight: 400;
+	color: var(--ink-3);
+}
+.label::after {
+	content: '';
+	flex: 1;
+	height: 1px;
+	background: var(--line);
+	transform: translateY(-5px);
 }
 
-@media (max-width: 768px) {
+.chip {
+	display: inline-block;
+	font-size: 15px;
+	line-height: 1.2;
+	padding: 3px 10px 4px;
+	border-radius: 999px;
+	border: 1px solid var(--line);
+	color: var(--ink-2);
+	white-space: nowrap;
+}
+
+@media (max-width: 640px) {
 	body {
-		overflow: auto;
-		user-select: text;
+		font-size: 18px;
+	}
+	.wrap {
+		padding: 0 20px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		transition-duration: 0.01ms !important;
 	}
 }

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="text-scale" content="scale" />
+		<meta name="description" content="Bishoy Pramanik — data scientist and software engineer building tools for biomedical research." />
+		<link href="../_app/immutable/entry/start.Cs0pTaRS.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/BNh4r9gi.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/uBZuVLDb.js" rel="modulepreload">
+		<link href="../_app/immutable/entry/app.CzuTz_Ur.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/DEDqjojZ.js" rel="modulepreload">
+		<link href="../_app/immutable/nodes/0.DSv_geDe.js" rel="modulepreload">
+		<link href="../_app/immutable/nodes/3.DWx7Rdt6.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/L3g21UMy.js" rel="modulepreload">
+		<!--12qhfyh--><link rel="icon" href="/_app/immutable/assets/favicon.Dq9gWOBi.png"/><!----><!--ffmenf--><meta name="description" content="Classifies schizophrenia vs. controls from gene expression, with far more features than patients."/><!----><title>Schizophrenia RNA-seq, by Bishoy Pramanik</title>
+		<link href="../_app/immutable/assets/0.TsAGsY4r.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/Figure.BcBvevUl.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/3.BfnGRgjm.css" rel="stylesheet">
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents"><!--[--><!--[0--><!--[--><a class="skip svelte-12qhfyh" href="#main">Skip to content</a> <header class="top svelte-12qhfyh"><div class="wrap bar svelte-12qhfyh"><a class="mark svelte-12qhfyh" href="../">Bishoy Pramanik</a> <nav aria-label="Sections" class="svelte-12qhfyh"><!--[--><a href="../#work" class="svelte-12qhfyh">Work</a><a href="../#papers" class="svelte-12qhfyh">Papers</a><a href="../#about" class="svelte-12qhfyh">About</a><a href="../#contact" class="svelte-12qhfyh">Contact</a><!--]--></nav></div></header> <main id="main"><!--[--><article class="wrap page svelte-ffmenf"><a class="back link svelte-ffmenf" href="../#index">All projects</a> <header class="head svelte-ffmenf"><p class="kicker svelte-ffmenf">Research, Fall 2023</p> <h1 class="svelte-ffmenf">Classifying schizophrenia from RNA-seq data</h1> <p class="stand svelte-ffmenf">Classifies schizophrenia vs. controls from gene expression, with far more features than patients.</p> <!--[0--><div class="links svelte-ffmenf"><!--[--><a class="btn primary" href="https://github.com/rqian239/bioinformatics-project" target="_blank" rel="noopener noreferrer">GitHub</a><a class="btn" href="https://docs.google.com/document/d/1H_WzE0txwWHN8vnuQCHgzM5h3a34JmQzCmN43IuIMxg/edit?tab=t.0#heading=h.n20rhmonrfx6" target="_blank" rel="noopener noreferrer">Report</a><a class="btn" href="https://docs.google.com/presentation/d/18EJo9LPVhRuSxwOfjyw32d62_LEJOGSLHnHfXFVA5Wk/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Slides</a><!--]--></div><!--]--></header> <div class="grid svelte-ffmenf"><div class="main svelte-ffmenf"><!--[-1--><!--]--> <!--[-1--><!--]--> <!--[0--><section class="svelte-ffmenf"><h2 class="label">How it works</h2> <ol class="steps svelte-ffmenf"><!--[--><li class="svelte-ffmenf">Normalize counts (DESeq2)</li><li class="svelte-ffmenf">Filter low-quality genes</li><li class="svelte-ffmenf">Visualize with PCA / UMAP</li><li class="svelte-ffmenf">Train SVM, KNN, Naive Bayes</li><li class="svelte-ffmenf">Evaluate with nested CV</li><!--]--></ol></section><!--]--> <section class="svelte-ffmenf"><h2 class="label">What came of it</h2> <div class="highlights svelte-ffmenf"><!--[--><p class="svelte-ffmenf">Used nested cross-validation so tuning never saw the evaluation folds.</p><p class="svelte-ffmenf">Stratified folds kept the class balance stable with only 55 samples.</p><!--]--></div></section> <section class="svelte-ffmenf"><h2 class="label">The full story</h2> <div class="story svelte-ffmenf"><!--[--><p class="svelte-ffmenf">This project is a study in high-dimensional classification under severe data constraints. The dataset consists of RNA-sequencing profiles from 55 patients — roughly 29,000 gene expression features per sample, with only 55 samples total. That p ≫ n ratio is a fundamental challenge: standard classifiers will overfit nearly any training set of this size, and standard validation approaches can inadvertently leak information across folds if not designed carefully.</p><p class="svelte-ffmenf">The preprocessing pipeline used DESeq2 for raw count normalization (median-of-ratios method), variance-stabilizing transformations, and quality-control filtering of low-expression and outlier genes — the standard rigorous approach for RNA-seq data before any downstream analysis. With a cleaned and normalized expression matrix, PCA and UMAP were applied to visualize whether schizophrenia and control samples separate in lower-dimensional projections of the expression space. The cluster structure visible in those projections informed confidence that the 29K-dimensional data contains a real schizophrenia signal, before any classifier saw it.</p><p class="svelte-ffmenf">Three machine learning classifiers were then developed using the caret framework: Support Vector Machine (with linear and radial kernels), K-Nearest Neighbors, and Naive Bayes. All were evaluated under stratified k-fold cross-validation to preserve class balance across folds given the small sample size, with hyperparameter tuning conducted within nested cross-validation loops to prevent the optimistic bias that arises when the same data is used for both tuning and evaluation. Final performance was reported across AUC, sensitivity, specificity, and confusion matrices. The best-performing approach achieved approximately 83% AUC — competitive for this dataset size — with the full workflow version-controlled on GitHub and documented in a formal written report covering methodology, results, and the small-sample limitations that any reader should keep in mind when interpreting results.</p><!--]--></div></section></div> <aside class="side svelte-ffmenf"><!--[0--><div class="numbers svelte-ffmenf"><p class="side-h svelte-ffmenf">In numbers</p> <dl class="svelte-ffmenf"><!--[--><div class="svelte-ffmenf"><dt class="svelte-ffmenf">~83%</dt><dd class="svelte-ffmenf">AUC, best classifier</dd></div><div class="svelte-ffmenf"><dt class="svelte-ffmenf">29K</dt><dd class="svelte-ffmenf">genes per sample</dd></div><div class="svelte-ffmenf"><dt class="svelte-ffmenf">55</dt><dd class="svelte-ffmenf">patients</dd></div><!--]--></dl></div><!--]--> <dl class="facts svelte-ffmenf"><!--[-1--><!--]--> <div><dt class="svelte-ffmenf">When</dt><dd class="svelte-ffmenf">Fall 2023</dd></div> <div><dt class="svelte-ffmenf">Status</dt><dd class="svelte-ffmenf">Completed</dd></div> <div><dt class="svelte-ffmenf">Built with</dt><dd class="svelte-ffmenf">R, DESeq2, caret, tidyverse, ggplot2</dd></div> <!--[-1--><!--]--></dl></aside></div> <nav class="pager svelte-ffmenf" aria-label="More projects"><a href="../projects/baldi_handwriting" class="svelte-ffmenf"><span class="svelte-ffmenf">Previous</span>BALDI</a> <a class="nx svelte-ffmenf" href="../projects/eeg_motor_research"><span class="svelte-ffmenf">Next</span>EEG in table tennis</a></nav></article><!--]--><!----></main><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_1k96tff = {
+						base: new URL("..", location).pathname.slice(0, -1)
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("../_app/immutable/entry/start.Cs0pTaRS.js"),
+						import("../_app/immutable/entry/app.CzuTz_Ur.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 3],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+	</body>
+</html>

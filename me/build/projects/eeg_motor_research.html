@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="text-scale" content="scale" />
+		<meta name="description" content="Bishoy Pramanik — data scientist and software engineer building tools for biomedical research." />
+		<link href="../_app/immutable/entry/start.Cs0pTaRS.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/BNh4r9gi.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/uBZuVLDb.js" rel="modulepreload">
+		<link href="../_app/immutable/entry/app.CzuTz_Ur.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/DEDqjojZ.js" rel="modulepreload">
+		<link href="../_app/immutable/nodes/0.DSv_geDe.js" rel="modulepreload">
+		<link href="../_app/immutable/nodes/3.DWx7Rdt6.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/L3g21UMy.js" rel="modulepreload">
+		<!--12qhfyh--><link rel="icon" href="/_app/immutable/assets/favicon.Dq9gWOBi.png"/><!----><!--ffmenf--><meta name="description" content="Compares how brain regions talk to each other when playing a human vs. a ball machine."/><!----><title>EEG in table tennis, by Bishoy Pramanik</title>
+		<link href="../_app/immutable/assets/0.TsAGsY4r.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/Figure.BcBvevUl.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/3.BfnGRgjm.css" rel="stylesheet">
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents"><!--[--><!--[0--><!--[--><a class="skip svelte-12qhfyh" href="#main">Skip to content</a> <header class="top svelte-12qhfyh"><div class="wrap bar svelte-12qhfyh"><a class="mark svelte-12qhfyh" href="../">Bishoy Pramanik</a> <nav aria-label="Sections" class="svelte-12qhfyh"><!--[--><a href="../#work" class="svelte-12qhfyh">Work</a><a href="../#papers" class="svelte-12qhfyh">Papers</a><a href="../#about" class="svelte-12qhfyh">About</a><a href="../#contact" class="svelte-12qhfyh">Contact</a><!--]--></nav></div></header> <main id="main"><!--[--><article class="wrap page svelte-ffmenf"><a class="back link svelte-ffmenf" href="../#index">All projects</a> <header class="head svelte-ffmenf"><p class="kicker svelte-ffmenf">Research, 2022 – 2024</p> <h1 class="svelte-ffmenf">Brain connectivity during competitive table tennis</h1> <p class="stand svelte-ffmenf">Compares how brain regions talk to each other when playing a human vs. a ball machine.</p> <!--[-1--><!--]--></header> <div class="grid svelte-ffmenf"><div class="main svelte-ffmenf"><!--[-1--><!--]--> <!--[-1--><!--]--> <!--[0--><section class="svelte-ffmenf"><h2 class="label">How it works</h2> <ol class="steps svelte-ffmenf"><!--[--><li class="svelte-ffmenf">Record dual-layer EEG</li><li class="svelte-ffmenf">Clean with ICA</li><li class="svelte-ffmenf">Localize sources</li><li class="svelte-ffmenf">Epoch around each hit</li><li class="svelte-ffmenf">Estimate directed connectivity</li><!--]--></ol></section><!--]--> <section class="svelte-ffmenf"><h2 class="label">What came of it</h2> <div class="highlights svelte-ffmenf"><!--[--><p class="svelte-ffmenf">Ball-machine play showed more visual–parietal connectivity, consistent with relying on the ball’s path when no body cues are available.</p><p class="svelte-ffmenf">Automated the multi-stage preprocessing with Bash scripts and GitHub workflows.</p><p class="svelte-ffmenf">Co-built Arduino biofeedback devices for the lab’s outreach events.</p><!--]--></div></section> <section class="svelte-ffmenf"><h2 class="label">The full story</h2> <div class="story svelte-ffmenf"><!--[--><p class="svelte-ffmenf">For two years I worked in the University of Florida's Human Neuromechanics Laboratory studying how the brain coordinates its own activity during dynamic physical tasks — specifically table tennis, which involves split-second visual processing, motor planning, and social prediction all happening simultaneously. The central research question was whether the pattern of effective connectivity between cortical regions changes when a player competes against a human opponent versus a predictable ball machine.</p><p class="svelte-ffmenf">The hypothesis driving this was intuitive: a human opponent provides postural and body-language cues that might reduce the brain's reliance on purely visual trajectory processing. If that's true, we'd expect lower parietal–occipital connectivity (visual-spatial) during human-opponent play, because some of the predictive work gets offloaded to social inference rather than raw ball tracking. Testing that required getting clean EEG from people actively playing table tennis — a notably hard mobile brain imaging problem, since the participant is moving continuously during data collection.</p><p class="svelte-ffmenf">The solution was a dual-layer high-density EEG setup (120 scalp electrodes + 120 noise electrodes + 8 EMG channels) developed by the Studnicki et al. paradigm, where the noise layer enables sophisticated motion-artifact removal that standard single-layer rigs can't achieve. With 25 participants' data in hand, the analysis pipeline ran through EEGLAB: channel preprocessing, Independent Component Analysis decomposition, source localization, and epoching around discrete hit events for each condition. Effective connectivity — directed, causal influence between brain regions — was estimated using SIFT's sliding-window multivariate autoregressive modeling with direct Directed Transfer Function (dDTF), which distinguishes direct connections from indirect ones and gives asymmetric directional estimates. MVAR model orders were selected under both the Hannan-Quinn and Akaike Information Criteria.</p><p class="svelte-ffmenf">The preliminary results showed increased connectivity during ball-machine trials between the cuneus and right posterior parietal regions — consistent with heightened visuo-spatial processing when human body cues are absent — and enhanced connectivity in the left supplementary motor cortex, suggesting greater motor planning demand. Alongside the analysis work, I built automated Bash scripting and GitHub workflows to standardize the multi-stage preprocessing pipeline across participants, and co-developed Arduino-based EMG and heart rate biofeedback devices for the lab's public outreach events.</p><!--]--></div></section></div> <aside class="side svelte-ffmenf"><!--[0--><div class="numbers svelte-ffmenf"><p class="side-h svelte-ffmenf">In numbers</p> <dl class="svelte-ffmenf"><!--[--><div class="svelte-ffmenf"><dt class="svelte-ffmenf">25</dt><dd class="svelte-ffmenf">participants</dd></div><div class="svelte-ffmenf"><dt class="svelte-ffmenf">248</dt><dd class="svelte-ffmenf">channels: EEG, noise and EMG</dd></div><div class="svelte-ffmenf"><dt class="svelte-ffmenf">2 yrs</dt><dd class="svelte-ffmenf">in the lab</dd></div><!--]--></dl></div><!--]--> <dl class="facts svelte-ffmenf"><!--[0--><div><dt class="svelte-ffmenf">Role</dt><dd class="svelte-ffmenf">UF Human Neuromechanics Lab</dd></div><!--]--> <div><dt class="svelte-ffmenf">When</dt><dd class="svelte-ffmenf">2022 – 2024</dd></div> <div><dt class="svelte-ffmenf">Status</dt><dd class="svelte-ffmenf">Completed</dd></div> <div><dt class="svelte-ffmenf">Built with</dt><dd class="svelte-ffmenf">MATLAB, EEGLAB, SIFT, Bash</dd></div> <!--[-1--><!--]--></dl></aside></div> <nav class="pager svelte-ffmenf" aria-label="More projects"><a href="../projects/schizophrenia_bioinformatics" class="svelte-ffmenf"><span class="svelte-ffmenf">Previous</span>Schizophrenia RNA-seq</a> <a class="nx svelte-ffmenf" href="../projects/uf_team_formation_ml"><span class="svelte-ffmenf">Next</span>Team formation</a></nav></article><!--]--><!----></main><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_1k96tff = {
+						base: new URL("..", location).pathname.slice(0, -1)
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("../_app/immutable/entry/start.Cs0pTaRS.js"),
+						import("../_app/immutable/entry/app.CzuTz_Ur.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 3],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+	</body>
+</html>

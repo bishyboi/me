@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="text-scale" content="scale" />
+		<meta name="description" content="Bishoy Pramanik — data scientist and software engineer building tools for biomedical research." />
+		<link href="../_app/immutable/entry/start.Cs0pTaRS.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/BNh4r9gi.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/uBZuVLDb.js" rel="modulepreload">
+		<link href="../_app/immutable/entry/app.CzuTz_Ur.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/DEDqjojZ.js" rel="modulepreload">
+		<link href="../_app/immutable/nodes/0.DSv_geDe.js" rel="modulepreload">
+		<link href="../_app/immutable/nodes/3.DWx7Rdt6.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/L3g21UMy.js" rel="modulepreload">
+		<!--12qhfyh--><link rel="icon" href="/_app/immutable/assets/favicon.Dq9gWOBi.png"/><!----><!--ffmenf--><meta name="description" content="Finds student archetypes with K-means, then builds teams with one of each."/><!----><title>Team formation, by Bishoy Pramanik</title>
+		<link href="../_app/immutable/assets/0.TsAGsY4r.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/Figure.BcBvevUl.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/3.BfnGRgjm.css" rel="stylesheet">
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents"><!--[--><!--[0--><!--[--><a class="skip svelte-12qhfyh" href="#main">Skip to content</a> <header class="top svelte-12qhfyh"><div class="wrap bar svelte-12qhfyh"><a class="mark svelte-12qhfyh" href="../">Bishoy Pramanik</a> <nav aria-label="Sections" class="svelte-12qhfyh"><!--[--><a href="../#work" class="svelte-12qhfyh">Work</a><a href="../#papers" class="svelte-12qhfyh">Papers</a><a href="../#about" class="svelte-12qhfyh">About</a><a href="../#contact" class="svelte-12qhfyh">Contact</a><!--]--></nav></div></header> <main id="main"><!--[--><article class="wrap page svelte-ffmenf"><a class="back link svelte-ffmenf" href="../#index">All projects</a> <header class="head svelte-ffmenf"><p class="kicker svelte-ffmenf">Research and Software, 2023 – 2025</p> <h1 class="svelte-ffmenf">Building diverse student teams with clustering</h1> <p class="stand svelte-ffmenf">Finds student archetypes with K-means, then builds teams with one of each.</p> <!--[-1--><!--]--></header> <div class="grid svelte-ffmenf"><div class="main svelte-ffmenf"><!--[-1--><!--]--> <!--[-1--><!--]--> <!--[0--><section class="svelte-ffmenf"><h2 class="label">How it works</h2> <ol class="steps svelte-ffmenf"><!--[--><li class="svelte-ffmenf">Encode survey answers</li><li class="svelte-ffmenf">Standardize features</li><li class="svelte-ffmenf">Find 5 archetypes (K-means)</li><li class="svelte-ffmenf">Deal one of each per team</li><!--]--></ol></section><!--]--> <section class="svelte-ffmenf"><h2 class="label">What came of it</h2> <div class="highlights svelte-ffmenf"><!--[--><p class="svelte-ffmenf">Inverts the usual use of clustering: clusters define what to mix, not who to group.</p><p class="svelte-ffmenf">Follow-up analysis linked diverse teams and hands-on work to student confidence and retention.</p><!--]--></div></section> <section class="svelte-ffmenf"><h2 class="label">The full story</h2> <div class="story svelte-ffmenf"><!--[--><p class="svelte-ffmenf">The conventional approach to student team formation — grouping people by similarity — tends to produce teams where everyone has the same strengths and the same blind spots. This project inverts that logic: it uses K-means clustering not to assign teams, but to detect student archetypes, then builds diverse teams by ensuring each group contains one student from each archetype.</p><p class="svelte-ffmenf">The system ingests raw Canvas survey exports from UF's EGN2020C engineering education course. The preprocessing pipeline handles two categories of Likert-style responses with custom ordinal encoders: experience questions (Expert → Advanced → Moderate → Hobbyist) and agreement questions encoded on a −2 to +2 bipolar scale rather than treated nominally, which preserves the signed structure of the response. Categorical fields like primary major and student organizations are one-hot encoded, and the full feature matrix is standardized for unit variance per feature.</p><p class="svelte-ffmenf">The key algorithmic insight is the inversion of standard clustering use. K-means runs with k=5 on the standardized features to identify five latent student archetypes. Then a stratified round-robin team-builder iterates through those clusters, popping one student from each per team until the team reaches size 5, then starting a new team. The result is that every team of five contains exactly one student from each archetype — maximizing within-team diversity. A naive use of clustering would have assigned each cluster as its own team, which is precisely what we wanted to avoid.</p><p class="svelte-ffmenf">Deployed in the Spring 2025 section of approximately 50 students, the system produced 10 teams and contributed to a 30% increase in classroom satisfaction compared to prior sections. Additional statistical analysis on the survey data identified the specific factors — diverse teams and hands-on learning experiences — that most strongly predict student confidence and retention in the engineering program, informing curriculum changes and project-based workshop design. I also produced training materials and instructional videos to standardize TA onboarding for future sections.</p><!--]--></div></section></div> <aside class="side svelte-ffmenf"><!--[0--><div class="numbers svelte-ffmenf"><p class="side-h svelte-ffmenf">In numbers</p> <dl class="svelte-ffmenf"><!--[--><div class="svelte-ffmenf"><dt class="svelte-ffmenf">+30%</dt><dd class="svelte-ffmenf">classroom satisfaction</dd></div><div class="svelte-ffmenf"><dt class="svelte-ffmenf">10</dt><dd class="svelte-ffmenf">teams from ~50 students</dd></div><!--]--></dl></div><!--]--> <dl class="facts svelte-ffmenf"><!--[0--><div><dt class="svelte-ffmenf">Role</dt><dd class="svelte-ffmenf">UF engineering education</dd></div><!--]--> <div><dt class="svelte-ffmenf">When</dt><dd class="svelte-ffmenf">2023 – 2025</dd></div> <div><dt class="svelte-ffmenf">Status</dt><dd class="svelte-ffmenf">Completed</dd></div> <div><dt class="svelte-ffmenf">Built with</dt><dd class="svelte-ffmenf">Python, pandas, scikit-learn</dd></div> <!--[-1--><!--]--></dl></aside></div> <nav class="pager svelte-ffmenf" aria-label="More projects"><a href="../projects/eeg_motor_research" class="svelte-ffmenf"><span class="svelte-ffmenf">Previous</span>EEG in table tennis</a> <a class="nx svelte-ffmenf" href="../projects/biomimetic_bird_robot"><span class="svelte-ffmenf">Next</span>Bird robot</a></nav></article><!--]--><!----></main><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_1k96tff = {
+						base: new URL("..", location).pathname.slice(0, -1)
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("../_app/immutable/entry/start.Cs0pTaRS.js"),
+						import("../_app/immutable/entry/app.CzuTz_Ur.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 3],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+	</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="text-scale" content="scale" />
+		<meta name="description" content="Bishoy Pramanik — data scientist and software engineer building tools for biomedical research." />
+		<link href="../_app/immutable/entry/start.Cs0pTaRS.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/BNh4r9gi.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/uBZuVLDb.js" rel="modulepreload">
+		<link href="../_app/immutable/entry/app.CzuTz_Ur.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/DEDqjojZ.js" rel="modulepreload">
+		<link href="../_app/immutable/nodes/0.DSv_geDe.js" rel="modulepreload">
+		<link href="../_app/immutable/nodes/3.DWx7Rdt6.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/L3g21UMy.js" rel="modulepreload">
+		<!--12qhfyh--><link rel="icon" href="/_app/immutable/assets/favicon.Dq9gWOBi.png"/><!----><!--ffmenf--><meta name="description" content="Write letters in the air in front of a camera and get live feedback on accuracy."/><!----><title>BALDI, by Bishoy Pramanik</title>
+		<link href="../_app/immutable/assets/0.TsAGsY4r.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/Figure.BcBvevUl.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/3.BfnGRgjm.css" rel="stylesheet">
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents"><!--[--><!--[0--><!--[--><a class="skip svelte-12qhfyh" href="#main">Skip to content</a> <header class="top svelte-12qhfyh"><div class="wrap bar svelte-12qhfyh"><a class="mark svelte-12qhfyh" href="../">Bishoy Pramanik</a> <nav aria-label="Sections" class="svelte-12qhfyh"><!--[--><a href="../#work" class="svelte-12qhfyh">Work</a><a href="../#papers" class="svelte-12qhfyh">Papers</a><a href="../#about" class="svelte-12qhfyh">About</a><a href="../#contact" class="svelte-12qhfyh">Contact</a><!--]--></nav></div></header> <main id="main"><!--[--><article class="wrap page svelte-ffmenf"><a class="back link svelte-ffmenf" href="../#index">All projects</a> <header class="head svelte-ffmenf"><p class="kicker svelte-ffmenf">Software and Research, 2025 – 2026</p> <h1 class="svelte-ffmenf">BALDI: handwriting practice in free space</h1> <p class="stand svelte-ffmenf">Write letters in the air in front of a camera and get live feedback on accuracy.</p> <!--[0--><div class="links svelte-ffmenf"><!--[--><a class="btn primary" href="https://github.com/AaryanAn/BALDI" target="_blank" rel="noopener noreferrer">GitHub</a><a class="btn" href="https://docs.google.com/presentation/d/1UlxjqH60OKSlLVXjyVvgAeZdjClexNPi4gJrKc7libo/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Slides</a><!--]--></div><!--]--></header> <div class="grid svelte-ffmenf"><div class="main svelte-ffmenf"><!--[-1--><!--]--> <!--[-1--><!--]--> <!--[0--><section class="svelte-ffmenf"><h2 class="label">How it works</h2> <ol class="steps svelte-ffmenf"><!--[--><li class="svelte-ffmenf">Detect pinch or stylus</li><li class="svelte-ffmenf">Capture the stroke</li><li class="svelte-ffmenf">Normalize size, position, rotation</li><li class="svelte-ffmenf">Score with DTW and CNN</li><li class="svelte-ffmenf">Show the top 3 matches</li><!--]--></ol></section><!--]--> <section class="svelte-ffmenf"><h2 class="label">What came of it</h2> <div class="highlights svelte-ffmenf"><!--[--><p class="svelte-ffmenf">Pinch detection uses a hysteresis band so strokes don’t flicker on and off at the threshold.</p><p class="svelte-ffmenf">Generates starter letter templates from system fonts, then improves them with crowdsourced strokes.</p><p class="svelte-ffmenf">Logs every attempt for per-stroke analysis.</p><!--]--></div></section> <section class="svelte-ffmenf"><h2 class="label">The full story</h2> <div class="story svelte-ffmenf"><!--[--><p class="svelte-ffmenf">BALDI is a handwriting evaluation system built around a simple idea: what if you could practice writing characters in free space in front of a camera and get real-time feedback on accuracy? The target use case is multi-writing-system language learning — building muscle memory for Arabic, Hangul, or kanji by drawing characters in the air without any physical surface.</p><p class="svelte-ffmenf">The system supports two parallel tracking modalities. The primary input is a hand pinch gesture detected via MediaPipe hand landmark tracking: when the user brings their thumb and index finger together past a normalized threshold of 0.042 (hand size), a stroke begins; it ends when they separate past 0.062. This hysteresis band prevents oscillation at the boundary — a subtle but necessary engineering detail that makes the gesture feel stable rather than jittery. The secondary modality is an IR-tipped stylus tracked through background subtraction, using an exponential moving average adaptive background model (bg ← 0.97·bg + 0.03·frame), morphological filtering, circularity gating, and a 120-pixel maximum inter-frame jump constraint.</p><p class="svelte-ffmenf">Once a stroke is captured, a four-stage normalization pipeline reduces it to a canonical representation invariant to size, position, speed, and rotation: arc-length resampling to 100 points, mean-centering, scaling to unit max-norm, and SVD-based principal-axis rotation. This representation is then evaluated two ways in parallel. DTW template matching compares the normalized trajectory against every stored letter template, with confidence computed as exp(−2.0 × dtw_dist). A CNN image classifier independently renders the trajectory to a 64×64 grayscale image and passes it through a 2D convolutional stack with a 26-class softmax output. Both results are displayed live in the NiceGUI interface alongside a top-3 prediction ladder with confidence meters.</p><p class="svelte-ffmenf">For cold-start template generation — before any real user samples exist — the system generates synthetic letter templates from matplotlib's TextPath API, which extracts glyph outlines from system fonts. A separate crowdsource collector app lets team members record their own strokes, which are curated into the main template set over time. All evaluation results are logged to JSONL for per-stroke analysis.</p><!--]--></div></section></div> <aside class="side svelte-ffmenf"><!--[0--><div class="numbers svelte-ffmenf"><p class="side-h svelte-ffmenf">In numbers</p> <dl class="svelte-ffmenf"><!--[--><div class="svelte-ffmenf"><dt class="svelte-ffmenf">2</dt><dd class="svelte-ffmenf">tracking modes: pinch gesture and IR stylus</dd></div><div class="svelte-ffmenf"><dt class="svelte-ffmenf">2</dt><dd class="svelte-ffmenf">recognizers in parallel: DTW and a CNN</dd></div><!--]--></dl></div><!--]--> <dl class="facts svelte-ffmenf"><!--[-1--><!--]--> <div><dt class="svelte-ffmenf">When</dt><dd class="svelte-ffmenf">2025 – 2026</dd></div> <div><dt class="svelte-ffmenf">Status</dt><dd class="svelte-ffmenf">Completed</dd></div> <div><dt class="svelte-ffmenf">Built with</dt><dd class="svelte-ffmenf">Python, OpenCV, MediaPipe, TensorFlow, NiceGUI, FastAPI</dd></div> <!--[-1--><!--]--></dl></aside></div> <nav class="pager svelte-ffmenf" aria-label="More projects"><a href="../projects/scene_graph_generation" class="svelte-ffmenf"><span class="svelte-ffmenf">Previous</span>Scene graphs from video</a> <a class="nx svelte-ffmenf" href="../projects/schizophrenia_bioinformatics"><span class="svelte-ffmenf">Next</span>Schizophrenia RNA-seq</a></nav></article><!--]--><!----></main><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_1k96tff = {
+						base: new URL("..", location).pathname.slice(0, -1)
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("../_app/immutable/entry/start.Cs0pTaRS.js"),
+						import("../_app/immutable/entry/app.CzuTz_Ur.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 3],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+	</body>
+</html>

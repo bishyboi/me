@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="text-scale" content="scale" />
+		<meta name="description" content="Bishoy Pramanik — data scientist and software engineer building tools for biomedical research." />
+		<link href="../_app/immutable/entry/start.Cs0pTaRS.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/BNh4r9gi.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/uBZuVLDb.js" rel="modulepreload">
+		<link href="../_app/immutable/entry/app.CzuTz_Ur.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/DEDqjojZ.js" rel="modulepreload">
+		<link href="../_app/immutable/nodes/0.DSv_geDe.js" rel="modulepreload">
+		<link href="../_app/immutable/nodes/3.DWx7Rdt6.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/L3g21UMy.js" rel="modulepreload">
+		<!--12qhfyh--><link rel="icon" href="/_app/immutable/assets/favicon.Dq9gWOBi.png"/><!----><!--ffmenf--><meta name="description" content="Extracts “who is doing what to what” from video clips using object detection and vision-language models."/><!----><title>Scene graphs from video, by Bishoy Pramanik</title>
+		<link href="../_app/immutable/assets/0.TsAGsY4r.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/Figure.BcBvevUl.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/3.BfnGRgjm.css" rel="stylesheet">
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents"><!--[--><!--[0--><!--[--><a class="skip svelte-12qhfyh" href="#main">Skip to content</a> <header class="top svelte-12qhfyh"><div class="wrap bar svelte-12qhfyh"><a class="mark svelte-12qhfyh" href="../">Bishoy Pramanik</a> <nav aria-label="Sections" class="svelte-12qhfyh"><!--[--><a href="../#work" class="svelte-12qhfyh">Work</a><a href="../#papers" class="svelte-12qhfyh">Papers</a><a href="../#about" class="svelte-12qhfyh">About</a><a href="../#contact" class="svelte-12qhfyh">Contact</a><!--]--></nav></div></header> <main id="main"><!--[--><article class="wrap page svelte-ffmenf"><a class="back link svelte-ffmenf" href="../#index">All projects</a> <header class="head svelte-ffmenf"><p class="kicker svelte-ffmenf">Research, Fall 2024</p> <h1 class="svelte-ffmenf">Scene graph generation from video</h1> <p class="stand svelte-ffmenf">Extracts “who is doing what to what” from video clips using object detection and vision-language models.</p> <!--[0--><div class="links svelte-ffmenf"><!--[--><a class="btn primary" href="https://drive.google.com/file/d/1bv_xDqrIXosyNBFrQru5BjAOIDl7DmT_/view?usp=sharing" target="_blank" rel="noopener noreferrer">Report (PDF)</a><!--]--></div><!--]--></header> <div class="grid svelte-ffmenf"><div class="main svelte-ffmenf"><!--[-1--><!--]--> <!--[-1--><!--]--> <!--[0--><section class="svelte-ffmenf"><h2 class="label">How it works</h2> <ol class="steps svelte-ffmenf"><!--[--><li class="svelte-ffmenf">LLaVA lists key objects</li><li class="svelte-ffmenf">GroundingDINO boxes them</li><li class="svelte-ffmenf">LLaVA proposes relations</li><li class="svelte-ffmenf">Clean and validate triples</li><li class="svelte-ffmenf">Add motion cues to prompts</li><!--]--></ol></section><!--]--> <section class="svelte-ffmenf"><h2 class="label">What came of it</h2> <div class="highlights svelte-ffmenf"><!--[--><p class="svelte-ffmenf">Combined open-vocabulary detection with a vision-language model to produce subject–relation–object triples.</p><p class="svelte-ffmenf">A cleaning pass removes duplicate and contradictory triples and enforces the dataset’s relation schema.</p><p class="svelte-ffmenf">Turned box distances across frames into plain-language motion hints, which helped separate actions under camera movement.</p><!--]--></div></section> <section class="svelte-ffmenf"><h2 class="label">The full story</h2> <div class="story svelte-ffmenf"><!--[--><p class="svelte-ffmenf">Scene graph generation — automatically extracting structured subject–predicate–object relationship triples from video — is a foundational problem in video understanding. A system that can reliably produce representations like "(man, sitting_on, chair)" or "(water bottle, on, table)" turns raw, unstructured visual data into something a downstream reasoning system can actually work with. This project built a multi-stage pipeline combining open-vocabulary object detection and vision-language models to tackle that problem on short video clips from the STAR dataset.</p><p class="svelte-ffmenf">The architecture has three stages. In the first, LLaVA is prompted across frames to identify the main objects that persist throughout a video, then again to identify context objects that interact with them. That combined object list is fed to GroundingDINO, which accepts a text prompt alongside each image frame and returns precise bounding boxes for every named object. This tiered approach grounds the detection in the specific scene rather than relying on a fixed object vocabulary.</p><p class="svelte-ffmenf">The second stage prompts LLaVA with the detected objects and a predefined set of STAR-dataset spatial and interaction relations (wearing, sitting_on, leaning_on, left_of, above, in_contact_with, and others) to generate candidate relationship triples. The third stage is a critical cleaning pass: it removes duplicate and contradictory triples, standardizes object names through synonym mapping, enforces strict formatting, and validates that each triple's subject belongs to the main-objects set and its relation is valid per the STAR schema. Without this filter, LLaVA outputs contain substantial noise — the same triple repeated, or directly contradictory claims about the same object pair.</p><p class="svelte-ffmenf">On top of this, a compositional reasoning extension converts pairwise bounding-box distances across frames into natural-language descriptions for LLaVA to interpret ("The man is further from the water bottle"). This tracklet-like representation captures motion information and helps differentiate actions even under camera movement. Benchmarked against RelTR and a LLaVA+Llama text-only baseline on 500+ STAR videos, the full pipeline achieved a 46.9% improvement in precision and 35.4% improvement in F1-score.</p><!--]--></div></section></div> <aside class="side svelte-ffmenf"><!--[0--><div class="numbers svelte-ffmenf"><p class="side-h svelte-ffmenf">In numbers</p> <dl class="svelte-ffmenf"><!--[--><div class="svelte-ffmenf"><dt class="svelte-ffmenf">+46.9%</dt><dd class="svelte-ffmenf">precision vs. baselines</dd></div><div class="svelte-ffmenf"><dt class="svelte-ffmenf">+35.4%</dt><dd class="svelte-ffmenf">F1-score vs. baselines</dd></div><div class="svelte-ffmenf"><dt class="svelte-ffmenf">500+</dt><dd class="svelte-ffmenf">STAR dataset videos</dd></div><!--]--></dl></div><!--]--> <dl class="facts svelte-ffmenf"><!--[0--><div><dt class="svelte-ffmenf">Role</dt><dd class="svelte-ffmenf">UF Data Science Lab</dd></div><!--]--> <div><dt class="svelte-ffmenf">When</dt><dd class="svelte-ffmenf">Fall 2024</dd></div> <div><dt class="svelte-ffmenf">Status</dt><dd class="svelte-ffmenf">Completed</dd></div> <div><dt class="svelte-ffmenf">Built with</dt><dd class="svelte-ffmenf">Python, GroundingDINO, LLaVA, Llama</dd></div> <!--[-1--><!--]--></dl></aside></div> <nav class="pager svelte-ffmenf" aria-label="More projects"><a href="../projects/ignite_spell_caster" class="svelte-ffmenf"><span class="svelte-ffmenf">Previous</span>IGNITE</a> <a class="nx svelte-ffmenf" href="../projects/baldi_handwriting"><span class="svelte-ffmenf">Next</span>BALDI</a></nav></article><!--]--><!----></main><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_1k96tff = {
+						base: new URL("..", location).pathname.slice(0, -1)
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("../_app/immutable/entry/start.Cs0pTaRS.js"),
+						import("../_app/immutable/entry/app.CzuTz_Ur.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 3],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+	</body>
+</html>

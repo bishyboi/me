@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="text-scale" content="scale" />
+		<meta name="description" content="Bishoy Pramanik — data scientist and software engineer building tools for biomedical research." />
+		<link href="../_app/immutable/entry/start.Cs0pTaRS.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/BNh4r9gi.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/uBZuVLDb.js" rel="modulepreload">
+		<link href="../_app/immutable/entry/app.CzuTz_Ur.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/DEDqjojZ.js" rel="modulepreload">
+		<link href="../_app/immutable/nodes/0.DSv_geDe.js" rel="modulepreload">
+		<link href="../_app/immutable/nodes/3.DWx7Rdt6.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/L3g21UMy.js" rel="modulepreload">
+		<!--12qhfyh--><link rel="icon" href="/_app/immutable/assets/favicon.Dq9gWOBi.png"/><!----><!--ffmenf--><meta name="description" content="A Raspberry Pi droid you talk to, and it talks back."/><!----><title>Julito-D2, by Bishoy Pramanik</title>
+		<link href="../_app/immutable/assets/0.TsAGsY4r.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/Figure.BcBvevUl.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/3.BfnGRgjm.css" rel="stylesheet">
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents"><!--[--><!--[0--><!--[--><a class="skip svelte-12qhfyh" href="#main">Skip to content</a> <header class="top svelte-12qhfyh"><div class="wrap bar svelte-12qhfyh"><a class="mark svelte-12qhfyh" href="../">Bishoy Pramanik</a> <nav aria-label="Sections" class="svelte-12qhfyh"><!--[--><a href="../#work" class="svelte-12qhfyh">Work</a><a href="../#papers" class="svelte-12qhfyh">Papers</a><a href="../#about" class="svelte-12qhfyh">About</a><a href="../#contact" class="svelte-12qhfyh">Contact</a><!--]--></nav></div></header> <main id="main"><!--[--><article class="wrap page svelte-ffmenf"><a class="back link svelte-ffmenf" href="../#index">All projects</a> <header class="head svelte-ffmenf"><p class="kicker svelte-ffmenf">Hardware and Software, 2023 – 2024</p> <h1 class="svelte-ffmenf">Julito-D2: a talking AI droid</h1> <p class="stand svelte-ffmenf">A Raspberry Pi droid you talk to, and it talks back.</p> <!--[0--><div class="links svelte-ffmenf"><!--[--><a class="btn primary" href="https://github.com/bishyboi/Julito-D2" target="_blank" rel="noopener noreferrer">GitHub</a><!--]--></div><!--]--></header> <div class="grid svelte-ffmenf"><div class="main svelte-ffmenf"><!--[-1--><!--]--> <!--[-1--><!--]--> <!--[0--><section class="svelte-ffmenf"><h2 class="label">How it works</h2> <ol class="steps svelte-ffmenf"><!--[--><li class="svelte-ffmenf">Capture speech</li><li class="svelte-ffmenf">Transcribe</li><li class="svelte-ffmenf">Ask the OpenAI API</li><li class="svelte-ffmenf">Speak the reply</li><!--]--></ol></section><!--]--> <section class="svelte-ffmenf"><h2 class="label">What came of it</h2> <div class="highlights svelte-ffmenf"><!--[--><p class="svelte-ffmenf">Runs the whole voice loop on a single-board computer.</p><p class="svelte-ffmenf">Tuned audio buffering to keep the round trip conversational.</p><!--]--></div></section> <section class="svelte-ffmenf"><h2 class="label">The full story</h2> <div class="story svelte-ffmenf"><!--[--><p class="svelte-ffmenf">Julito-D2 is a self-contained physical AI chatbot built around a Raspberry Pi: you speak to it, it responds in synthesized voice, and the whole interaction loop runs on embedded hardware without a dedicated computer nearby. The device captures spoken input via microphone, transcribes it through a speech-to-text engine, sends the text to the OpenAI chat completions API, receives the response, and synthesizes spoken audio output through a speaker.</p><p class="svelte-ffmenf">The interesting engineering challenge here is latency and integration: chaining microphone capture, STT, an API call, and TTS synthesis on a single-board computer requires careful attention to audio I/O buffering and the round-trip time of the OpenAI call. The result is a device that behaves like a conversational AI companion in physical form — built as part of the 3D-Printing Design Team's work exploring embedded AI integration, and named in the Star Wars droid tradition alongside the BB-8 project.</p><!--]--></div></section></div> <aside class="side svelte-ffmenf"><!--[-1--><!--]--> <dl class="facts svelte-ffmenf"><!--[-1--><!--]--> <div><dt class="svelte-ffmenf">When</dt><dd class="svelte-ffmenf">2023 – 2024</dd></div> <div><dt class="svelte-ffmenf">Status</dt><dd class="svelte-ffmenf">Completed</dd></div> <div><dt class="svelte-ffmenf">Built with</dt><dd class="svelte-ffmenf">Python, Raspberry Pi, OpenAI API, TTS</dd></div> <!--[-1--><!--]--></dl></aside></div> <nav class="pager svelte-ffmenf" aria-label="More projects"><a href="../projects/bb8_robot" class="svelte-ffmenf"><span class="svelte-ffmenf">Previous</span>BB-8</a> <a class="nx svelte-ffmenf" href="../projects/emg_biofeedback_device"><span class="svelte-ffmenf">Next</span>Biofeedback devices</a></nav></article><!--]--><!----></main><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_1k96tff = {
+						base: new URL("..", location).pathname.slice(0, -1)
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("../_app/immutable/entry/start.Cs0pTaRS.js"),
+						import("../_app/immutable/entry/app.CzuTz_Ur.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 3],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+	</body>
+</html>
